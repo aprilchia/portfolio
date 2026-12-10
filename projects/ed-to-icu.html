@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Project overview: emergency department to intensive care escalation modeling using MIMIC-IV data.">
+  <meta name="description" content="Applied data science capstone exploring ED-to-ICU escalation using MIMIC-IV, event-driven LSTM predictions, and offline reinforcement learning.">
   <title>ED-to-ICU Escalation Modeling | April Chia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,58 +15,142 @@
     <a class="wordmark" href="../index.html" aria-label="April Chia home">AC<span>.</span></a>
     <nav class="primary-nav project-nav" aria-label="Project navigation">
       <a href="../index.html#projects">← All projects</a>
-      <a href="https://github.com/tkbarb10/ADS599-Capstone" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/tkbarb10/ADS599-Capstone" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
+
   <main>
-    <section class="section-wrap hero project-hero">
-      <p class="eyebrow">PROJECT OVERVIEW · HEALTHCARE ANALYTICS</p>
+    <section class="section-wrap hero project-hero project-hero-new">
+      <p class="eyebrow">SELECTED PROJECT · HEALTHCARE ANALYTICS</p>
       <h1>ED-to-ICU<br><em>Escalation Modeling.</em></h1>
-      <p class="hero-copy">An applied data science capstone exploring emergency department patient trajectories and the transition to intensive care.</p>
-      <div class="hero-note"><span>ACADEMIC PROJECT</span><span>MIMIC-IV · 2008–2019</span></div>
+      <p class="hero-copy">A graduate capstone using electronic health record data to study how ICU-transfer risk evolves during an emergency department stay—and how sequential models and offline reinforcement learning can help examine escalation decisions.</p>
+      <div class="hero-note"><span>APPLIED DATA SCIENCE CAPSTONE</span><span>MIMIC-IV · RETROSPECTIVE DATA</span></div>
     </section>
-    <section class="section-wrap section-block project-content">
+
+    <section class="section-wrap section-block project-section">
       <div class="section-heading">
-        <div><p class="eyebrow">01 — THE QUESTION</p><h2>Understanding<br>escalation<span class="period">.</span></h2></div>
-        <p class="section-intro">How can patient information available during an emergency department visit help characterize the risk and timing of subsequent ICU escalation?</p>
+        <div>
+          <p class="eyebrow">01 — PROBLEM & DATA</p>
+          <h2>Recognizing<br>changing <em>risk.</em></h2>
+        </div>
+        <p class="section-intro">Can information collected throughout an ED visit help identify patients who are eventually transferred to intensive care—and show how that risk changes as new events become available?</p>
       </div>
-      <div class="about-grid">
+
+      <div class="project-two-col">
         <div>
-          <h3>Project context</h3>
-          <p>The emergency department is a dynamic environment where clinicians make decisions with incomplete and evolving information. This project examines ED-to-ICU transitions as both a prediction problem and a sequential decision-making problem.</p>
+          <h3>The problem</h3>
+          <p>Emergency department decisions are made as patient information accumulates over time. A single snapshot may miss meaningful changes in a patient's condition. This project frames ED-to-ICU escalation as both a prediction task and a sequential decision-making problem.</p>
         </div>
         <div>
-          <h3>Data source</h3>
-          <p>The analysis uses the MIMIC-IV dataset, a de-identified electronic health record resource. ED and hospital data were prepared to represent patient visits and relevant events over time, with attention to temporal integrity and the information available at each decision point.</p>
+          <h3>The data</h3>
+          <p>The project uses MIMIC-IV, a de-identified electronic health record dataset from Beth Israel Deaconess Medical Center. The cohort focuses on adult ED stays ending in discharge (from the ED or after ward admission) or ICU transfer (directly or following ward admission).</p>
         </div>
+      </div>
+
+      <div class="project-facts" aria-label="Project data summary">
+        <div><span class="fact-label">DATA SOURCE</span><strong>MIMIC-IV</strong><span class="fact-detail">De-identified EHR data</span></div>
+        <div><span class="fact-label">UNIT OF ANALYSIS</span><strong>ED stay</strong><span class="fact-detail">Patient-level visit trajectories</span></div>
+        <div><span class="fact-label">PREDICTION TARGET</span><strong>Discharge / ICU</strong><span class="fact-detail">Binary terminal outcome</span></div>
       </div>
     </section>
-    <section class="about-section">
+
+    <section class="about-section project-approach">
       <div class="section-wrap">
-        <p class="eyebrow">02 — APPROACH</p>
-        <h2>From snapshots<br>to <em>sequences.</em></h2>
-        <div class="skills-grid project-steps">
-          <div class="skill-group"><span class="skill-number">01</span><h3>Data preparation</h3><p>Construct ED visit cohorts, assess data quality, and prepare time-aware clinical features.</p></div>
-          <div class="skill-group"><span class="skill-number">02</span><h3>Predictive modeling</h3><p>Develop supervised models to examine ED disposition and escalation-related outcomes.</p></div>
-          <div class="skill-group"><span class="skill-number">03</span><h3>Sequential modeling</h3><p>Represent patient stays as event-driven sequences to study how risk information changes over time.</p></div>
-          <div class="skill-group"><span class="skill-number">04</span><h3>Policy evaluation</h3><p>Explore offline reinforcement learning policies and evaluate their behavior in the context of escalation decisions.</p></div>
+        <p class="eyebrow">02 — DATA & MODELING WORKFLOW</p>
+        <h2>From raw records<br>to <em>sequential decisions.</em></h2>
+        <p class="project-lead">The pipeline combines SQL-based data ingestion, feature engineering, predictive modeling, and offline policy evaluation. The modeling approaches use different views of each ED stay.</p>
+
+        <div class="workflow-list">
+          <article class="workflow-step">
+            <span class="workflow-index">01</span>
+            <div><h3>Data ingestion & preparation</h3><p>SQL scripts extract source data from BigQuery. Pipeline scripts clean and transform cohort, triage vitals, labs, microbiology, medication, ECG, and radiology data, then combine them into an event-driven patient-state dataset.</p></div>
+          </article>
+          <article class="workflow-step">
+            <span class="workflow-index">02</span>
+            <div><h3>First-hour baseline models</h3><p>Logistic Regression, Random Forest, and XGBoost use an aggregated first-60-minute snapshot for each ED stay to predict the terminal outcome. Chief complaint encoding varies by model.</p></div>
+          </article>
+          <article class="workflow-step">
+            <span class="workflow-index">03</span>
+            <div><h3>Sequential LSTM modeling</h3><p>An LSTM processes the event-driven sequence for each stay and generates step-by-step ICU-transfer probabilities as clinical information becomes available.</p></div>
+          </article>
+          <article class="workflow-step">
+            <span class="workflow-index">04</span>
+            <div><h3>Offline reinforcement learning</h3><p>A Conservative Q-Learning (CQL) agent uses the sequential predictions and patient-state features to learn among three actions: continue observation, discharge, or transfer to the ICU.</p></div>
+          </article>
+          <article class="workflow-step">
+            <span class="workflow-index">05</span>
+            <div><h3>Evaluation & exploration</h3><p>Predictive performance, calibration, subgroup patterns, policy actions, and first-commit timing are evaluated on held-out data. A prototype dashboard supports exploration of patient trajectories and model behavior.</p></div>
+          </article>
         </div>
       </div>
     </section>
-    <section class="section-wrap section-block">
-      <p class="eyebrow">03 — TOOLS & METHODS</p>
-      <h2>Technical focus<span class="period">.</span></h2>
-      <ul class="tag-list project-tags">
-        <li>Python</li><li>SQL</li><li>MIMIC-IV</li><li>Data Engineering</li><li>EDA</li><li>Scikit-learn</li><li>Classification</li><li>LSTM</li><li>Offline RL</li><li>Model Evaluation</li>
-      </ul>
-      <div class="project-disclaimer">
-        <h3>Scope and limitations</h3>
-        <p>This is an academic research project using retrospective, de-identified data. It is not a clinically validated tool, does not provide medical advice, and should not be used to guide patient care. Model outputs and policy evaluations are exploratory and require further validation before any real-world application.</p>
+
+    <section class="section-wrap section-block project-section">
+      <p class="eyebrow">03 — RESULTS</p>
+      <h2>What the models showed<span class="period">.</span></h2>
+      <p class="project-lead">The project README reports the following held-out test results. The LSTM uses full event sequences, while the traditional machine-learning baselines use first-hour snapshots.</p>
+
+      <div class="results-panel">
+        <div class="results-heading"><span>SEQUENTIAL LSTM</span><span>HELD-OUT TEST SET</span></div>
+        <div class="metric-grid">
+          <div class="metric"><strong>0.977</strong><span>PR-AUC</span></div>
+          <div class="metric"><strong>0.994</strong><span>ROC-AUC</span></div>
+          <div class="metric"><strong>0.011</strong><span>Brier score</span></div>
+        </div>
       </div>
-      <a class="button button-dark" href="https://github.com/tkbarb10/ADS599-Capstone" target="_blank" rel="noreferrer">View project repository <span aria-hidden="true">↗</span></a>
-      <p class="small-note"><a href="../index.html">← Return to portfolio</a></p>
+
+      <div class="baseline-results">
+        <h3>First-hour baseline comparison</h3>
+        <div class="baseline-row"><span>Logistic Regression</span><strong>0.521</strong><small>PR-AUC</small></div>
+        <div class="baseline-row"><span>Random Forest</span><strong>0.557</strong><small>PR-AUC</small></div>
+        <div class="baseline-row"><span>XGBoost</span><strong>0.606</strong><small>PR-AUC</small></div>
+      </div>
+
+      <div class="rl-results">
+        <div>
+          <p class="eyebrow">OFFLINE RL POLICY</p>
+          <h3>Exploring the timing of decisions</h3>
+          <p>The README reports that the agent committed to a discharge or ICU-transfer action on 46.3% of test stays. Among those committed stays, 24.4% received an agent recommendation earlier than the treating provider's decision, with a median lead of four events.</p>
+        </div>
+        <div class="rl-stat"><strong>4</strong><span>median events earlier among earlier recommendations</span></div>
+      </div>
+      <p class="results-note">These are retrospective model and policy-evaluation results, not evidence of improved clinical outcomes. The baseline and LSTM models also use different temporal representations, so their scores should be interpreted in that context.</p>
+    </section>
+
+    <section class="about-section project-approach">
+      <div class="section-wrap">
+        <p class="eyebrow">04 — REFLECTIONS & LIMITATIONS</p>
+        <h2>Interpreting results<br>with <em>care.</em></h2>
+        <div class="project-two-col project-limitations">
+          <div>
+            <h3>What the analysis surfaced</h3>
+            <p>Model performance varied across patient subgroups, with local ICU prevalence across stay-length groups identified in the project analysis as an important driver of observed differences. SHAP attributions were directionally interpretable, but may also reflect proxy signals such as activity volume or missingness patterns rather than physiology alone.</p>
+          </div>
+          <div>
+            <h3>Important limitations</h3>
+            <p>The work is retrospective and depends on historical documentation and clinician decisions. The offline RL reward design also has a structural limitation: terminal-row penalties for incorrect decisions are unreachable when the provider action defines the ground-truth terminal label. The policy therefore requires further methodological work and external validation.</p>
+          </div>
+        </div>
+        <div class="project-disclaimer">
+          <h3>Research prototype—not a clinical tool</h3>
+          <p>This is an academic research project using retrospective, de-identified data. It has not been clinically validated, does not provide medical advice, and must not be used to guide patient care. Results are exploratory and would require further validation before any real-world application.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block project-section project-outro">
+      <p class="eyebrow">05 — PROJECT DETAILS</p>
+      <h2>Tools & methods<span class="period">.</span></h2>
+      <ul class="tag-list project-tags">
+        <li>Python</li><li>SQL</li><li>BigQuery</li><li>MIMIC-IV</li><li>Data Pipelines</li><li>Feature Engineering</li><li>EDA</li><li>Scikit-learn</li><li>XGBoost</li><li>PyTorch</li><li>LSTM</li><li>Conservative Q-Learning</li><li>Model Evaluation</li>
+      </ul>
+      <div class="project-links">
+        <a class="button button-dark" href="https://github.com/tkbarb10/ADS599-Capstone" target="_blank" rel="noopener noreferrer">Explore the project repository <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="../index.html#projects">Back to all projects <span aria-hidden="true">→</span></a>
+      </div>
     </section>
   </main>
+
   <footer class="site-footer">
     <a class="wordmark" href="../index.html">AC<span>.</span></a>
     <p>© <span id="year">2026</span> April Chia</p>
