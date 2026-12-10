@@ -192,3 +192,51 @@ h2 { font-size: clamp(2.7rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -.07
   .project-links { align-items: flex-start; flex-direction: column; gap: 22px; }
   .project-nav { gap: 22px; }
 }
+
+
+/* Refined ED-to-ICU project presentation */
+.project-hero-refresh { min-height: 590px; padding-top: 132px; padding-bottom: 100px; }
+.project-hero-refresh h1 { max-width: 850px; }
+.project-highlights { display: grid; grid-template-columns: 1.25fr repeat(4, 1fr); gap: 22px; align-items: center; padding: 27px 0 25px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.highlight-intro .eyebrow { margin-bottom: 9px; }
+.highlight-intro p:last-child { max-width: 190px; color: var(--muted); font-size: .76rem; line-height: 1.55; margin: 0; }
+.highlight-metric { display: flex; flex-direction: column; gap: 7px; }
+.highlight-metric strong { color: var(--sage-dark); font: 500 clamp(1.7rem, 3vw, 2.55rem) var(--mono); letter-spacing: -.09em; }
+.highlight-metric span, .highlight-footnote { color: var(--muted); font: .55rem var(--mono); letter-spacing: .07em; }
+.highlight-footnote { grid-column: 2 / -1; margin: -7px 0 0; font-family: var(--sans); font-size: .68rem; letter-spacing: 0; line-height: 1.5; }
+.project-overview { padding-top: 95px; }
+.project-findings { background: #e9ede6; }
+.finding-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 38px; }
+.finding-card { min-height: 255px; padding: 25px 27px; background: rgba(247,247,242,.72); }
+.finding-label { display: block; color: var(--muted); font: .57rem var(--mono); letter-spacing: .08em; line-height: 1.5; }
+.finding-card > strong { display: block; margin-top: 20px; color: var(--sage-dark); font: 500 3.15rem var(--mono); letter-spacing: -.09em; }
+.finding-card h3 { margin: 4px 0 12px; font-size: 1rem; font-weight: 600; }
+.finding-card p { color: var(--muted); font-size: .79rem; line-height: 1.75; margin: 0; }
+.baseline-compact { display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; margin: 25px 0 17px; font-size: .78rem; color: var(--muted); }
+.baseline-compact b { color: var(--ink); font: 500 .85rem var(--mono); }
+.finding-card-wide { grid-column: 1 / -1; min-height: 0; }
+.finding-wide-content { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; margin-top: 20px; }
+.finding-wide-content > div + div { border-left: 1px solid var(--line); padding-left: 35px; }
+.finding-wide-content strong { color: var(--sage-dark); font: 500 2.7rem var(--mono); letter-spacing: -.08em; }
+.finding-wide-content h3 { margin: 5px 0 10px; }
+.project-findings .results-note { color: #657166; }
+.project-workflow-section { padding-top: 105px; }
+.project-reflections { background: #e9ede6; }
+.project-reflections .project-disclaimer { border-color: #cbd5c9; background: rgba(247,247,242,.35); }
+.project-demo-callout { display: flex; justify-content: space-between; align-items: center; gap: 35px; margin-top: 40px; padding: 28px 30px; background: #e9ede6; }
+.project-demo-callout > div { max-width: 590px; }
+.project-demo-callout .eyebrow { margin-bottom: 10px; }
+.project-demo-callout h3 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 600; }
+.project-demo-callout p:last-child { color: var(--muted); font-size: .82rem; line-height: 1.7; margin: 0; }
+@media (max-width: 760px) {
+  .project-hero-refresh { min-height: 590px; padding-top: 105px; padding-bottom: 100px; }
+  .project-highlights { grid-template-columns: repeat(2, 1fr); gap: 22px 15px; }
+  .highlight-intro { grid-column: 1 / -1; }
+  .highlight-intro p:last-child { max-width: 280px; }
+  .highlight-footnote { grid-column: 1 / -1; margin-top: 0; }
+  .finding-grid { grid-template-columns: 1fr; }
+  .finding-card-wide { grid-column: auto; }
+  .finding-wide-content { grid-template-columns: 1fr; gap: 24px; }
+  .finding-wide-content > div + div { border-left: 0; border-top: 1px solid var(--line); padding: 22px 0 0; }
+  .project-demo-callout { align-items: flex-start; flex-direction: column; padding: 24px; }
+}
