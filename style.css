@@ -121,3 +121,11 @@ h2 { font-size: clamp(2.7rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -.07
 @media (max-width: 760px) {
   .resume-grid { grid-template-columns: 1fr; gap: 45px; }
 }
+
+
+.nav-resume { border: 1px solid #cbd2c9; padding: 10px 15px; border-radius: 2px; }
+.nav-resume span { margin-left: 5px; }
+.nav-resume:hover { background: #e9ede6; color: var(--sage-dark); }
+@media (max-width: 760px) {
+  .nav-resume { padding: 0; border: 0; }
+}
