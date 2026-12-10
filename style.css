@@ -108,3 +108,16 @@ h2 { font-size: clamp(2.7rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -.07
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Resume */
+.resume-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 9%; }
+.resume-column > .eyebrow { margin-bottom: 25px; }
+.resume-item { padding: 0 0 25px; margin: 0 0 25px; border-bottom: 1px solid var(--line); }
+.resume-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: #899189; font: .57rem var(--mono); letter-spacing: .07em; margin-bottom: 10px; }
+.resume-item h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 5px; }
+.resume-org { color: var(--sage-dark) !important; font-weight: 500; margin-bottom: 9px !important; }
+.resume-item p, .resume-column > p:not(.eyebrow) { color: var(--muted); font-size: .82rem; line-height: 1.75; margin-bottom: 0; }
+.resume-skills-label { margin-top: 38px !important; }
+@media (max-width: 760px) {
+  .resume-grid { grid-template-columns: 1fr; gap: 45px; }
+}
