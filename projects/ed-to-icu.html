@@ -23,32 +23,25 @@
     <section class="section-wrap hero project-hero-new project-hero-refresh">
       <p class="eyebrow">SELECTED PROJECT · HEALTHCARE ANALYTICS</p>
       <h1>ED-to-ICU<br><em>Escalation Modeling.</em></h1>
-      <p class="hero-copy">A graduate capstone exploring how ICU-transfer risk changes throughout an emergency department stay—and how sequential prediction and offline reinforcement learning can help examine escalation decisions.</p>
+      <p class="hero-copy">A graduate capstone using MIMIC-IV data to model changing ICU-transfer risk during emergency department stays and explore sequential decision-making.</p>
       <div class="hero-note"><span>APPLIED DATA SCIENCE CAPSTONE</span><span>MIMIC-IV · RETROSPECTIVE DATA</span></div>
     </section>
 
     <section class="section-wrap project-highlights" aria-label="Project highlights">
-      <div class="highlight-intro"><p class="eyebrow">AT A GLANCE</p><p>Selected held-out results from the sequential model and offline policy evaluation.</p></div>
+      <div class="highlight-intro"><p class="eyebrow">LSTM · HELD-OUT TEST</p><p>Sequential model performance.</p></div>
       <div class="highlight-metric"><strong>0.977</strong><span>LSTM PR-AUC</span></div>
       <div class="highlight-metric"><strong>0.994</strong><span>LSTM ROC-AUC</span></div>
       <div class="highlight-metric"><strong>0.011</strong><span>BRIER SCORE</span></div>
-      <div class="highlight-metric"><strong>4</strong><span>MEDIAN EVENTS EARLIER*</span></div>
-      <p class="highlight-footnote">*Among test stays where the agent made a recommendation earlier than the treating provider. Retrospective evaluation; not a clinical outcome.</p>
     </section>
 
     <section class="section-wrap section-block project-section project-overview">
       <div class="section-heading">
         <div><p class="eyebrow">01 — OVERVIEW</p><h2>Recognizing<br>changing <em>risk.</em></h2></div>
-        <p class="section-intro">Can information collected throughout an ED visit help identify patients eventually transferred to intensive care—and show how that risk evolves as new events become available?</p>
+        <p class="section-intro">The project examines whether evolving ED patient information can help identify eventual ICU transfers and inform escalation decisions.</p>
       </div>
       <div class="project-two-col">
-        <div><h3>The problem</h3><p>Emergency department decisions are made as patient information accumulates. A single snapshot may miss meaningful changes in a patient's condition. This project frames ED-to-ICU escalation as both a prediction task and a sequential decision-making problem.</p></div>
-        <div><h3>The data</h3><p>Using de-identified MIMIC-IV electronic health records, the project assembled adult ED visit trajectories ending in ED discharge, ward discharge, or ICU transfer. SQL scripts ingested source data from BigQuery before cleaning and feature engineering.</p></div>
-      </div>
-      <div class="project-facts" aria-label="Project data summary">
-        <div><span class="fact-label">DATA SOURCE</span><strong>MIMIC-IV</strong><span class="fact-detail">De-identified EHR data</span></div>
-        <div><span class="fact-label">UNIT OF ANALYSIS</span><strong>ED stay</strong><span class="fact-detail">Event-driven patient trajectories</span></div>
-        <div><span class="fact-label">PREDICTION TARGET</span><strong>Discharge / ICU</strong><span class="fact-detail">Terminal outcome classification</span></div>
+        <div><h3>Research question</h3><p>Can sequential clinical information help identify patients who may require ICU transfer earlier than a first-hour snapshot?</p></div>
+        <div><h3>Data</h3><p>De-identified MIMIC-IV records were used to build adult ED trajectories ending in ED discharge, ward discharge, or ICU transfer. SQL scripts ingested source tables from BigQuery.</p></div>
       </div>
     </section>
 
@@ -56,27 +49,27 @@
       <div class="section-wrap">
         <p class="eyebrow">02 — KEY FINDINGS</p>
         <h2>What the models<br><em>showed.</em></h2>
-        <p class="project-lead">The sequential LSTM and first-hour baselines use different temporal representations. Their scores should therefore be interpreted in that context.</p>
+        <p class="project-lead">The LSTM uses full event sequences; traditional baselines use first-hour snapshots. Scores are presented separately because the input representations differ.</p>
         <div class="finding-grid">
-          <article class="finding-card"><span class="finding-label">SEQUENTIAL MODEL · HELD-OUT TEST</span><strong>0.977</strong><h3>LSTM PR-AUC</h3><p>The LSTM generated step-by-step ICU-transfer probabilities as clinical events became available. Its held-out ROC-AUC was 0.994 and Brier score was 0.011.</p></article>
+          <article class="finding-card"><span class="finding-label">SEQUENTIAL MODEL</span><h3>Step-by-step risk estimates</h3><p>The LSTM processed each stay as an event sequence, updating ICU-transfer probabilities as new clinical information became available. Held-out performance is summarized above.</p></article>
           <article class="finding-card"><span class="finding-label">FIRST-HOUR BASELINES · PR-AUC</span><div class="baseline-compact"><span>Logistic Regression</span><b>0.521</b><span>Random Forest</span><b>0.557</b><span>XGBoost</span><b>0.606</b></div><p>Traditional models used an aggregated first-60-minute snapshot rather than the full event sequence.</p></article>
-          <article class="finding-card finding-card-wide"><span class="finding-label">OFFLINE REINFORCEMENT LEARNING · POLICY EVALUATION</span><div class="finding-wide-content"><div><strong>46.3%</strong><h3>of test stays</h3><p>The agent committed to a discharge or ICU-transfer action on 46.3% of test stays.</p></div><div><strong>24.4%</strong><h3>earlier recommendations</h3><p>Among committed stays, 24.4% received an agent recommendation earlier than the treating provider's decision, with a median lead of four events.</p></div></div></article>
+          <article class="finding-card finding-card-wide"><span class="finding-label">OFFLINE REINFORCEMENT LEARNING · POLICY EVALUATION</span><div class="finding-wide-content"><div><strong>46.3%</strong><h3>of test stays</h3><p>The agent committed to discharge or ICU transfer on 46.3% of test stays.</p></div><div><strong>24.4%</strong><h3>earlier recommendations</h3><p>Among committed stays, 24.4% received an earlier recommendation than the treating provider, with a median lead of four events.</p></div></div></article>
         </div>
-        <p class="results-note">These are retrospective model and policy-evaluation results, not evidence of improved clinical outcomes.</p>
+        <p class="results-note">Retrospective evaluation does not establish improved clinical outcomes.</p>
       </div>
     </section>
 
     <section class="section-wrap section-block project-section project-workflow-section">
       <div class="section-heading">
         <div><p class="eyebrow">03 — APPROACH</p><h2>From records<br>to <em>decisions.</em></h2></div>
-        <p class="section-intro">An interconnected workflow moved from source-data preparation to predictive modeling, policy evaluation, and prototype exploration.</p>
+        <p class="section-intro">The main stages of data preparation, modeling, and evaluation.</p>
       </div>
       <div class="workflow-list">
-        <article class="workflow-step"><span class="workflow-index">01</span><div><h3>Data ingestion & preparation</h3><p>SQL scripts extracted data from BigQuery. Cohort, triage vitals, labs, microbiology, medication, ECG, and radiology data were cleaned, transformed, and combined into patient-state representations.</p></div></article>
-        <article class="workflow-step"><span class="workflow-index">02</span><div><h3>First-hour baseline models</h3><p>Logistic Regression, Random Forest, and XGBoost used an aggregated first-60-minute snapshot to predict the terminal ED disposition outcome.</p></div></article>
-        <article class="workflow-step"><span class="workflow-index">03</span><div><h3>Sequential LSTM modeling</h3><p>An LSTM processed event-driven sequences and generated step-by-step ICU-transfer probabilities as additional clinical information became available.</p></div></article>
-        <article class="workflow-step"><span class="workflow-index">04</span><div><h3>Offline reinforcement learning</h3><p>A Conservative Q-Learning (CQL) agent used sequential predictions and patient-state features to learn among three actions: continue observation, discharge, or transfer to the ICU.</p></div></article>
-        <article class="workflow-step"><span class="workflow-index">05</span><div><h3>Evaluation & prototype</h3><p>Predictive performance, calibration, subgroup patterns, policy behavior, and first-commit timing were evaluated on held-out data. A prototype dashboard was then developed to explore patient trajectories and model behavior.</p></div></article>
+        <article class="workflow-step"><span class="workflow-index">01</span><div><h3>Data ingestion & preparation</h3><p>SQL scripts ingested BigQuery data. Clinical and cohort tables were cleaned, transformed, and combined into patient-state features.</p></div></article>
+        <article class="workflow-step"><span class="workflow-index">02</span><div><h3>First-hour baseline models</h3><p>Logistic Regression, Random Forest, and XGBoost established first-hour prediction baselines.</p></div></article>
+        <article class="workflow-step"><span class="workflow-index">03</span><div><h3>Sequential LSTM modeling</h3><p>An LSTM generated stepwise ICU-transfer probabilities from event-driven sequences.</p></div></article>
+        <article class="workflow-step"><span class="workflow-index">04</span><div><h3>Offline reinforcement learning</h3><p>A Conservative Q-Learning (CQL) agent evaluated three actions: continue observation, discharge, or ICU transfer.</p></div></article>
+        <article class="workflow-step"><span class="workflow-index">05</span><div><h3>Evaluation & prototype</h3><p>Models and policy behavior were evaluated on held-out data before developing a dashboard prototype to explore patient trajectories.</p></div></article>
       </div>
     </section>
 
@@ -85,10 +78,10 @@
         <p class="eyebrow">04 — REFLECTIONS & LIMITATIONS</p>
         <h2>Interpreting results<br>with <em>care.</em></h2>
         <div class="project-two-col project-limitations">
-          <div><h3>What the analysis surfaced</h3><p>Model performance varied across patient subgroups, with local ICU prevalence across stay-length groups identified in the project analysis as an important driver of observed differences. SHAP attributions were directionally interpretable, but may also reflect proxy signals such as activity volume or missingness patterns rather than physiology alone.</p></div>
-          <div><h3>Important limitations</h3><p>The work is retrospective and depends on historical documentation and clinician decisions. The offline RL reward design also has a structural limitation: terminal-row penalties for incorrect decisions are unreachable when the provider action defines the ground-truth terminal label. The policy requires further methodological work and external validation.</p></div>
+          <div><h3>Interpretation</h3><p>Performance varied across patient subgroups. SHAP patterns were directionally interpretable but may reflect proxy signals, including activity volume and missingness, rather than physiology alone.</p></div>
+          <div><h3>Limitations</h3><p>The retrospective data reflect historical documentation and clinician decisions. The RL reward design has a structural limitation: penalties for incorrect terminal actions are unreachable when provider actions define the ground-truth terminal label. The policy needs further methodological work and external validation.</p></div>
         </div>
-        <div class="project-disclaimer"><h3>Research prototype—not a clinical tool</h3><p>This is an academic research project using retrospective, de-identified data. It has not been clinically validated, does not provide medical advice, and must not be used to guide patient care. Results are exploratory and would require further validation before any real-world application.</p></div>
+        <div class="project-disclaimer"><h3>Research prototype—not a clinical tool</h3><p>Built with retrospective, de-identified data, this academic prototype is not clinically validated and must not be used to guide patient care.</p></div>
       </div>
     </section>
 
@@ -97,7 +90,7 @@
       <h2>Tools & methods<span class="period">.</span></h2>
       <ul class="tag-list project-tags"><li>Python</li><li>SQL</li><li>BigQuery</li><li>MIMIC-IV</li><li>Data Pipelines</li><li>Feature Engineering</li><li>EDA</li><li>Scikit-learn</li><li>XGBoost</li><li>PyTorch</li><li>LSTM</li><li>Conservative Q-Learning</li><li>Model Evaluation</li></ul>
       <div class="project-demo-callout">
-        <div><p class="eyebrow">INTERACTIVE PROTOTYPE</p><h3>Explore the decision-support demo</h3><p>Open the live prototype to explore the project interface. It is an academic demonstration using retrospective data—not a tool for clinical decision-making.</p></div>
+        <div><p class="eyebrow">INTERACTIVE PROTOTYPE</p><h3>Explore the decision-support demo</h3><p>Explore the academic prototype; it is not intended for clinical decision-making.</p></div>
         <a class="button button-dark" href="https://huggingface.co/spaces/ADS599-Capstone/Clinical_Support_Decision_Tool" target="_blank" rel="noopener noreferrer">Launch live demo <span aria-hidden="true">↗</span></a>
       </div>
       <div class="project-links">
